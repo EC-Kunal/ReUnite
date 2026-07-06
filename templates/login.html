@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ReUnite</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(200, 200, 200, 0.5);
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            background: white;
+            box-shadow: 0 0 0 4px rgba(255, 159, 67, 0.15); /* Orange glow matches theme */
+            border-color: #ff9f43;
+        }
+
+        .btn-primary {
+            background: #ff9f43;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            font-weight: 600;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        .btn-primary:hover {
+            background: #f39c12;
+            transform: translateY(-2px);
+        }
+
+        h2 { font-weight: 700; color: #2d3436; margin-bottom: 5px; }
+        .sub-text { color: #888; font-size: 0.9rem; margin-bottom: 30px; }
+        label { font-weight: 500; font-size: 0.9rem; margin-bottom: 8px; color: #555; }
+
+        .floating-shapes { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 1; pointer-events: none; }
+        .shape { position: absolute; font-size: 3rem; opacity: 0.6; animation: float 6s ease-in-out infinite; }
+        
+        .shape-1 { top: 10%; left: 10%; color: #ff6b6b; animation-delay: 0s; }
+        .shape-2 { bottom: 15%; right: 10%; color: #54a0ff; animation-delay: 1s; font-size: 4rem; }
+        .shape-3 { top: 20%; right: 20%; color: #20bf6b; animation-delay: 2s; }
+        .shape-4 { bottom: 10%; left: 15%; color: #a55eea; animation-delay: 3s; font-size: 2.5rem; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .back-link {
+            text-decoration: none;
+            color: #666;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 20px;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: #ff9f43; }
+    </style>
+</head>
+<body>
+
+    <div class="floating-shapes">
+        <div class="shape shape-1"><i class="bi bi-bag-heart-fill"></i></div>
+        <div class="shape shape-2"><i class="bi bi-laptop"></i></div>
+        <div class="shape shape-3"><i class="bi bi-keys"></i></div>
+        <div class="shape shape-4"><i class="bi bi-phone-fill"></i></div>
+    </div>
+
+    <div class="glass-card text-center">
+        <div class="mb-4">
+            <i class="bi bi-person-circle fs-1 text-secondary"></i>
+        </div>
+        <h2>Welcome Back</h2>
+        <p class="sub-text">Enter your credentials to access ReUnite.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show p-2 small mb-3" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close small p-2" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="text-start">
+                <label>Email Address</label>
+                <input type="email" name="email" class="form-control" placeholder="xyz@gmail.com" required>
+            </div>
+            
+            <div class="text-start">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-2">Login</button>
+        </form>
+
+        <p class="mt-4 mb-0 text-muted small">
+            Don't have an account? <a href="{{ url_for('register') }}" style="color: #ff9f43; text-decoration: none; font-weight: 600;">Sign Up</a>
+        </p>
+        
+        <a href="{{ url_for('index') }}" class="back-link"><i class="bi bi-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
